@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # The Secure Local Vector Storage Node
+  vector-db:
+    image: chromadb/chroma:latest
+    container_name: cloakhr_vector_store
+    ports:
+      - "8000:8000"
+    volumes:
+      # Permanently saves your database vectors to your local machine
+      - ./chroma_db:/chroma/data
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    networks:
+      - cloakhr_network
+    restart: unless-stopped
+
+# Creates an isolated local bridge network on your laptop
+networks:
+  cloakhr_network:
+    driver: bridge

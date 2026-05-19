@@ -1,0 +1,57 @@
+# ==========================================
+# 1. System Files (OS Specific)
+# ==========================================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# ==========================================
+# 2. Python / FastAPI Backend Configurations
+# ==========================================
+# Virtual Environment
+backend/venv/
+backend/env/
+backend/.venv/
+
+# Python caching and compiled byte-code
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+backend/.pytest_cache/
+backend/.mypy_cache/
+
+# Local environment secret variables
+backend/.env
+backend/secrets.json
+
+# ==========================================
+# 3. React / TypeScript Frontend Configurations
+# ==========================================
+# Node dependency folders
+frontend/node_modules/
+frontend/jspm_packages/
+
+# Production build outputs
+frontend/dist/
+frontend/build/
+
+# Vite / TypeScript caching logs
+frontend/.vite/
+frontend/.eslintcache
+frontend/tsconfig.tsbuildinfo
+
+# Local frontend environment secrets
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
+
+# ==========================================
+# 4. Containerization & Database Storage (Docker)
+# ==========================================
+# Avoid committing local ChromaDB persistent vector volumes or raw DB states
+.chroma/
+chroma_data/
+backend/chroma_data/
